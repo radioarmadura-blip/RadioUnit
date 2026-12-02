@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RADIO UNIT / STREAM | Estudio Digital en Vivo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-main: #FFFFFF;
+            --royal-dark: #06163A;
+            --royal-card-end: #091F52;
+            --royal-inner: #04102B;
+            --royal-border: #122C69;
+            --neon-green: #39FF14;
+            --text-black: #000000;
+            --text-white: #FFFFFF;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: var(--bg-main);
+            color: var(--royal-dark);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            line-height: 1.4;
+        }
+
+        .font-digital {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Contenedor Maestro Centrado */
+        .app-container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: clamp(16px, 2.5vw, 28px);
+        }
+
+        /* Sistema de Páginas SPA con Animación UX/UI */
+        .spa-page {
+            display: none;
+            width: 100%;
+            animation: pageFadeSlide 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .spa-page.active-page {
+            display: block;
+        }
+
+        @keyframes pageFadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Módulos Azul Rey Oscuro */
+        .royal-module {
+            background: linear-gradient(155deg, var(--royal-dark) 0%, var(--royal-card-end) 100%);
+            border: 2px solid var(--royal-border);
+            border-radius: 16px;
+            color: var(--text-white);
+            box-shadow: 0 16px 36px -10px rgba(6, 22, 58, 0.25);
+            width: 100%;
+            min-width: 0;
+        }
+
+        /* Botones Principales */
+        .btn-nova {
+            background-color: var(--royal-dark);
+            color: var(--text-white);
+            border: 2px solid var(--royal-border);
+            border-radius: 12px;
+            height: 42px;
+            padding: 0 14px;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1;
+            white-space: nowrap;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            user-select: none;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-nova svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .btn-nova:hover,
+        .btn-nova:focus-visible,
+        .btn-nova.active {
+            background-color: var(--neon-green) !important;
+            color: var(--text-black) !important;
+            border-color: var(--neon-green) !important;
+            box-shadow: 0 0 18px rgba(57, 255, 20, 0.5);
+        }
+
+        .btn-nova:active {
+            transform: scale(0.97);
+        }
+
+        /* Variante de botones internos */
+        .btn-nova-sub {
+            background-color: #0B245E;
+            color: var(--text-white);
+            border: 1.5px solid #1C449C;
+            border-radius: 12px;
+            height: 46px;
+            padding: 0 16px;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1;
+            white-space: nowrap;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            user-select: none;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-nova-sub svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .btn-nova-sub:hover,
+        .btn-nova-sub:focus-visible,
+        .btn-nova-sub.active {
+            background-color: var(--neon-green) !important;
+            color: var(--text-black) !important;
+            border-color: var(--neon-green) !important;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.55);
+        }
+
+        .btn-nova-sub:active {
+            transform: scale(0.97);
+        }
+
+        .btn-icon-sq {
+            width: 46px;
+            height: 46px;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        /* Hero Player Grid */
+        .hero-player-grid {
+            display: grid;
+            grid-template-columns: 230px minmax(0, 1fr);
+            gap: 28px;
+            align-items: center;
+        }
+
+        @media (max-width: 820px) {
+            .hero-player-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 22px;
+                text-align: center;
+            }
+        }
+
+        /* Mini-Player Persistente Inferior */
+        #mini-player-dock {
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+
+        #mini-player-dock.dock-hidden {
+            transform: translateY(115%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Sliders Horizontales */
+        input[type="range"].nova-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #0B245E;
+            height: 8px;
+            border-radius: 999px;
+            border: 1px solid #1C449C;
+            outline: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        input[type="range"].nova-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            border: 2px solid #000000;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(57, 255, 20, 0.8);
+        }
+
+        input[type="range"].nova-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            border: 2px solid #000000;
+            cursor: pointer;
+            box-shadow: 0 0 8px rgba(57, 255, 20, 0.8);
+        }
+
+        /* Sliders Verticales del Ecualizador DSP */
+        .eq-slider-wrapper {
+            height: 132px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        input[type="range"].eq-vertical-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 124px;
+            height: 8px;
+            background: #0B245E;
+            border: 1px solid #1C449C;
+            border-radius: 999px;
+            outline: none;
+            transform: rotate(-90deg);
+            cursor: pointer;
+        }
+
+        input[type="range"].eq-vertical-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            border: 2px solid #000000;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.85);
+        }
+
+        input[type="range"].eq-vertical-slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            border: 2px solid #000000;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.85);
+        }
+
+        /* Animaciones */
+        @keyframes neonPulse {
+            0% { box-shadow: 0 0 0 0 rgba(57, 255, 20, 0.7); }
+            70% { box-shadow: 0 0 0 14px rgba(57, 255, 20, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(57, 255, 20, 0); }
+        }
+
+        .pulse-neon {
+            animation: neonPulse 1.8s infinite;
+        }
+
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .vinyl-spin {
+            animation: spinVinyl 10s linear infinite;
+        }
+
+        .vinyl-paused {
+            animation-play-state: paused;
+        }
+
+        /* Scrollbar limpio */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #04102B;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1C449C;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-green);
+        }
+
+        #preloader {
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- PRELOADER INICIAL (0% A 100% CON TRANSICIÓN AZUL REY -> VERDE NEÓN)   -->
+    <!-- ===================================================================== -->
+    <div id="preloader" class="fixed inset-0 z-50 bg-white flex flex-col items-center justify-center p-6">
+        <div class="w-full max-w-md text-center space-y-6">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-[#06163A] border-2 border-[#122C69] flex items-center justify-center shadow-xl">
+                <i data-lucide="radio" class="w-10 h-10 text-[#39FF14]"></i>
+            </div>
+
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-[#06163A]">RADIO UNIT / STREAM</h1>
+                <p id="preloader-subtitle" class="text-xs sm:text-sm font-bold text-[#06163A]/70 mt-1">
+                    Sincronizando señal digital en vivo...
+                </p>
+            </div>
+
+            <!-- Barra de carga progresiva -->
+            <div class="w-full bg-[#06163A]/10 border-2 border-[#06163A] rounded-2xl p-1.5 shadow-inner">
+                <div id="preloader-bar" class="h-9 rounded-xl bg-[#06163A] text-white flex items-center justify-center font-digital font-black text-sm transition-all duration-100" style="width: 0%;">
+                    <span id="preloader-pct">0%</span>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] font-bold text-[#06163A]/60 uppercase tracking-wider">
+                <span>DSP 48kHz</span>
+                <span>STREAM HD</span>
+                <span>SATÉLITE GLOBAL</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- NOTIFICACIÓN TOAST FLOTANTE                                           -->
+    <!-- ===================================================================== -->
+    <div id="toast-box" class="fixed top-20 right-4 z-50 pointer-events-none opacity-0 translate-y-[-10px] transition-all duration-300">
+        <div id="toast-inner" class="px-4 py-3 rounded-xl bg-[#39FF14] text-black border-2 border-black font-bold text-xs sm:text-sm shadow-2xl flex items-center gap-2.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+            <span id="toast-message">Acción completada</span>
+        </div>
+    </div>
+
+    <!-- Elemento de Audio HTML5 Principal -->
+    <audio id="radio-stream" preload="none" crossorigin="anonymous"></audio>
+
+    <!-- ===================================================================== -->
+    <!-- BARRA SUPERIOR FIJA (LOGO • 5 PÁGINAS CENTRADAS • RELOJ DIGITAL LED)  -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-30 bg-[#06163A] text-white border-b-4 border-[#39FF14] shadow-lg">
+        <div class="max-w-[1280px] mx-auto px-[clamp(14px,2.5vw,28px)] py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+
+                <!-- Izquierda: Identidad y Estado -->
+                <div class="flex items-center gap-3 min-w-0 cursor-pointer" onclick="navigateToPage('page-live')">
+                    <div class="w-11 h-11 rounded-[12px] bg-[#04102B] border-2 border-[#39FF14] flex items-center justify-center shrink-0 shadow-md">
+                        <i data-lucide="radio" class="w-5 h-5 text-[#39FF14]"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="text-base sm:text-lg font-black tracking-tight text-white truncate">RADIO UNIT</span>
+                            <span id="on-air-badge" class="px-2 py-0.5 text-[10px] font-black rounded-md bg-[#04102B] text-white border border-[#1C449C] inline-flex items-center gap-1.5 shrink-0 transition-all">
+                                <span id="on-air-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                                <span id="on-air-text">LISTO</span>
+                            </span>
+                        </div>
+                        <p class="text-[11px] font-semibold text-blue-200 truncate">Tu Radio Cristiana•ESTUDIO DIGITAL 24/7</p>
+                    </div>
+                </div>
+
+                <!-- Centro: Menú de 5 Pestañas Independientes -->
+                <nav class="order-3 xl:order-2 w-full xl:w-auto flex items-center justify-start sm:justify-center gap-2 overflow-x-auto py-1" aria-label="Navegación principal">
+                    <button data-page="page-live" onclick="navigateToPage('page-live', this)" class="nav-tab btn-nova-sub !h-[40px] active">
+                        <i data-lucide="disc"></i><span>EN VIVO</span>
+                    </button>
+                    <button data-page="page-radar" onclick="navigateToPage('page-radar', this)" class="nav-tab btn-nova-sub !h-[40px]">
+                        <i data-lucide="radar"></i><span>RADAR GLOBAL</span>
+                    </button>
+                    <button data-page="page-dsp" onclick="navigateToPage('page-dsp', this)" class="nav-tab btn-nova-sub !h-[40px]">
+                        <i data-lucide="sliders"></i><span>CONSOLA DSP</span>
+                    </button>
+                    <button data-page="page-schedule" onclick="navigateToPage('page-schedule', this)" class="nav-tab btn-nova-sub !h-[40px]">
+                        <i data-lucide="calendar-clock"></i><span>PROGRAMACIÓN</span>
+                    </button>
+                    <button data-page="page-booth" onclick="navigateToPage('page-booth', this)" class="nav-tab btn-nova-sub !h-[40px]">
+                        <i data-lucide="message-square"></i><span>CABINA EN VIVO</span>
+                    </button>
+                </nav>
+
+                <!-- Derecha: Reloj Digital LED en Tiempo Real -->
+                <div class="order-2 xl:order-3 h-[44px] px-3.5 rounded-[12px] bg-[#04102B] text-white border-2 border-[#122C69] flex items-center gap-2.5 shrink-0">
+                    <i data-lucide="clock" class="w-4 h-4 text-[#39FF14] shrink-0 hidden sm:block"></i>
+                    <div class="text-right leading-none">
+                        <div id="digital-clock" class="font-digital text-sm sm:text-base font-extrabold tracking-wider text-[#39FF14] tabular-nums">
+                            00:00:00
+                        </div>
+                        <div id="digital-date" class="text-[10px] font-semibold text-blue-200 uppercase tracking-wider mt-1">
+                            --- -- --- ----
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENIDO PRINCIPAL SPA (UNA PÁGINA ACTIVA A LA VEZ)                  -->
+    <!-- ===================================================================== -->
+    <main class="app-container pb-28">
+
+        <!-- ================================================================= -->
+        <!-- PÁGINA 1: EN VIVO (REPRODUCTOR PRINCIPAL + VISUALIZADOR)          -->
+        <!-- ================================================================= -->
+        <section id="page-live" class="spa-page active-page">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-[#06163A] text-[#39FF14] text-[10px] font-black uppercase tracking-widest mb-1">Página 01 • Estudio Principal</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#06163A] tracking-tight">Transmisión en Vivo Radio Unit</h2>
+                </div>
+                <button onclick="navigateToPage('page-radar')" class="btn-nova">
+                    <i data-lucide="globe"></i><span>1,980,500+ Oyentes</span>
+                </button>
+            </div>
+
+            <div class="royal-module p-5 sm:p-8">
+                <div class="hero-player-grid">
+
+                    <!-- Columna Izquierda: Disco de Vinilo Giratorio -->
+                    <div class="flex flex-col items-center justify-center mx-auto w-full max-w-[230px]">
+                        <div class="relative w-[204px] h-[204px] aspect-square flex items-center justify-center">
+                            <div id="vinyl-disc" class="w-full h-full rounded-full bg-gradient-to-tr from-[#030B1E] via-[#0E2B6B] to-[#1D4ED8] border-4 border-[#39FF14] shadow-2xl flex items-center justify-center vinyl-spin vinyl-paused relative">
+                                <div class="absolute inset-3 rounded-full border border-white/15"></div>
+                                <div class="absolute inset-6 rounded-full border border-white/10"></div>
+                                <div class="absolute inset-9 rounded-full border border-white/15"></div>
+                                <div class="w-16 h-16 rounded-full bg-[#39FF14] text-black flex flex-col items-center justify-center font-black text-xs border-2 border-black shadow-inner">
+                                    <span>UNIT</span>
+                                    <span class="text-[10px]">LIVE</span>
+                                </div>
+                            </div>
+                            <span id="stream-quality-badge" class="absolute -bottom-2.5 px-3 py-1 rounded-full bg-[#39FF14] text-black font-black text-[11px] tracking-wider shadow-md whitespace-nowrap">
+                                HQ • 320 KBPS
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Metadatos, Visualizador Canvas y Controles -->
+                    <div class="min-w-0 flex flex-col gap-5">
+
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#04102B] border border-[#122C69] text-[#39FF14] text-xs font-bold mb-1.5">
+                                    <i data-lucide="signal" class="w-3.5 h-3.5 shrink-0"></i>
+                                    <span id="player-status-text" class="truncate">DETENIDO • LISTO PARA CONECTAR</span>
+                                </div>
+                                <h3 id="current-show-title" class="text-[clamp(1.35rem,2.5vw,1.9rem)] font-black tracking-tight text-white leading-tight">
+                                    Frecuencia Top Global 24/7
+                                </h3>
+                                <p id="current-show-host" class="text-xs sm:text-sm text-blue-200 font-medium mt-0.5">
+                                    Señal Digital Internacional • Audio Estéreo en Tiempo Real
+                                </p>
+                            </div>
+
+                            <div class="self-center md:self-start px-3 py-1.5 rounded-[12px] bg-[#04102B] border border-[#122C69] font-digital text-[11px] text-blue-300 whitespace-nowrap shrink-0">
+                                Radio Unit / Radio Cristiana
+                            </div>
+                        </div>
+
+                        <!-- Visualizador de Espectro en Canvas -->
+                        <div class="bg-[#04102B] border border-[#122C69] rounded-[14px] p-3.5">
+                            <div class="flex items-center justify-between mb-2 text-[10px] font-bold uppercase tracking-wider text-blue-300">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="activity" class="w-3.5 h-3.5 text-[#39FF14]"></i>
+                                    Analizador de Frecuencias DSP en Tiempo Real / Radio Unit
+                                </span>
+                                <span class="text-[#39FF14] font-digital">STEREO 48kHz</span>
+                            </div>
+                            <div class="w-full h-[76px] relative">
+                                <canvas id="audio-visualizer" class="w-full h-full block rounded-lg"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Controles Principales -->
+                        <div class="bg-[#04102B] border border-[#122C69] rounded-[14px] p-3.5 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 w-full sm:w-auto">
+                                <button id="btn-play-pause" onclick="togglePlay()" class="btn-nova-sub px-5 font-black">
+                                    <i data-lucide="play" class="fill-current"></i>
+                                    <span>PLAY EN VIVO</span>
+                                </button>
+
+                                <button id="btn-stop" onclick="stopStream()" class="btn-nova-sub btn-icon-sq" title="Stop / Recargar Buffer" aria-label="Detener">
+                                    <i data-lucide="square" class="fill-current"></i>
+                                </button>
+
+                                <button id="btn-mute" onclick="toggleMute()" class="btn-nova-sub btn-icon-sq" title="Silenciar / Activar Audio" aria-label="Silenciar">
+                                    <i data-lucide="volume-2"></i>
+                                </button>
+                            </div>
+
+                            <!-- Control de Volumen -->
+                            <div class="flex items-center gap-3 w-full sm:w-auto sm:min-w-[230px] flex-1 max-w-xs h-[46px] px-3.5 rounded-[12px] bg-[#081C4A] border border-[#122C69]">
+                                <i data-lucide="volume-1" class="w-4 h-4 text-[#39FF14] shrink-0"></i>
+                                <input id="volume-slider" type="range" min="0" max="100" value="85" oninput="changeVolume(this.value)" class="nova-slider" aria-label="Volumen">
+                                <span id="volume-value" class="font-digital text-xs font-extrabold text-[#39FF14] w-10 text-right tabular-nums shrink-0">85%</span>
+                            </div>
+                        </div>
+
+                        <!-- Utilidades del Reproductor -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <button id="btn-quality" onclick="toggleAudioQuality()" class="btn-nova-sub w-full">
+                                <i data-lucide="sparkles"></i>
+                                <span id="quality-btn-text">Calidad: HQ</span>
+                            </button>
+
+                            <button id="btn-sleep" onclick="cycleSleepTimer()" class="btn-nova-sub w-full">
+                                <i data-lucide="moon"></i>
+                                <span id="sleep-btn-text">Sleep: OFF</span>
+                            </button>
+
+                            <button id="btn-like" onclick="toggleLikeStation()" class="btn-nova-sub w-full">
+                                <i data-lucide="heart"></i>
+                                <span>Me gusta (<span id="like-count" class="tabular-nums">14.8K</span>)</span>
+                            </button>
+
+                            <button onclick="shareStation()" class="btn-nova-sub w-full">
+                                <i data-lucide="share-2"></i>
+                                <span>Compartir</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PÁGINA 2: RADAR GLOBAL (1,048,500+ OYENTES POR PAÍSES)            -->
+        <!-- ================================================================= -->
+        <section id="page-radar" class="spa-page">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-[#06163A] text-[#39FF14] text-[10px] font-black uppercase tracking-widest mb-1">Página 02 • Telemetría Satelital</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#06163A] tracking-tight">Radar Global de Audiencia</h2>
+                </div>
+                <div class="px-4 py-2 rounded-[12px] bg-[#06163A] border-2 border-[#122C69] flex items-center gap-3">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#39FF14] animate-ping"></span>
+                    <span class="text-xs font-bold text-blue-200">OYENTES EN VIVO:</span>
+                    <span id="global-listeners-count" class="font-digital text-lg sm:text-xl font-black text-[#39FF14] tabular-nums">1,048,740</span>
+                </div>
+            </div>
+
+            <div class="royal-module p-5 sm:p-7">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+
+                    <!-- Radar Satelital Circular 360° -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center bg-[#04102B] border border-[#122C69] rounded-[16px] p-6">
+                        <div class="w-full max-w-[270px] aspect-square mx-auto bg-[#06163A] rounded-full border-4 border-[#122C69] p-2 relative flex items-center justify-center shadow-2xl">
+                            <canvas id="listeners-radar-canvas" class="w-full h-full rounded-full block"></canvas>
+                            <span class="absolute bottom-3 px-3 py-1 rounded-full bg-[#04102B]/95 border border-[#39FF14] text-[10px] font-digital font-bold text-[#39FF14] whitespace-nowrap">
+                                BARRIDO 360° • +1M ACTIVO
+                            </span>
+                        </div>
+                        <div class="mt-4 text-center space-y-1">
+                            <p class="text-xs font-extrabold text-[#39FF14] uppercase tracking-wider">Cobertura Internacional Activa</p>
+                            <p class="text-[11px] text-blue-200">Latencia satelital promedio: <span class="font-digital text-white font-bold">22 ms</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Ranking por Países -->
+                    <div class="lg:col-span-7 flex flex-col gap-3">
+                        <div class="flex items-center justify-between pb-2 border-b border-[#122C69]">
+                            <h3 class="text-base sm:text-lg font-black text-white">Distribución de Oyentes por País</h3>
+                            <span class="text-[11px] font-digital text-[#39FF14]">TIEMPO REAL</span>
+                        </div>
+                        <div id="countries-list" class="space-y-2.5">
+                            <!-- Renderizado dinámico -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PÁGINA 3: CONSOLA DSP & ECUALIZADOR GRÁFICO DE 5 BANDAS           -->
+        <!-- ================================================================= -->
+        <section id="page-dsp" class="spa-page">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-[#06163A] text-[#39FF14] text-[10px] font-black uppercase tracking-widest mb-1">Página 03 • Ingeniería de Audio</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#06163A] tracking-tight">Consola DSP & Ecualizador</h2>
+                </div>
+                <span id="eq-engine-status" class="px-4 py-2 rounded-[12px] bg-[#06163A] border-2 border-[#122C69] font-digital text-xs font-black text-[#39FF14]">
+                    PRESET ACTIVO: FLAT
+                </span>
+            </div>
+
+            <div class="royal-module p-5 sm:p-7 flex flex-col gap-6">
+
+                <!-- Presets Rápidos -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-5 border-b border-[#122C69]">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-white">Perfiles Acústicos DSP</h3>
+                        <p class="text-xs text-blue-200">Selecciona un preset rápido o ajusta manualmente las 5 bandas de frecuencia</p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <button onclick="applyEqPreset('flat', this)" class="eq-preset-btn btn-nova-sub active !h-[40px] !px-3">Flat</button>
+                        <button onclick="applyEqPreset('bass', this)" class="eq-preset-btn btn-nova-sub !h-[40px] !px-3">Bass Boost</button>
+                        <button onclick="applyEqPreset('vocal', this)" class="eq-preset-btn btn-nova-sub !h-[40px] !px-3">Vocal</button>
+                        <button onclick="applyEqPreset('club', this)" class="eq-preset-btn btn-nova-sub !h-[40px] !px-3">Club</button>
+                        <button onclick="applyEqPreset('rock', this)" class="eq-preset-btn btn-nova-sub !h-[40px] !px-3 col-span-2 sm:col-span-1">Rock</button>
+                    </div>
+                </div>
+
+                <!-- 5 Bandas Verticales -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
+                    <div class="bg-[#04102B] border border-[#122C69] rounded-[16px] p-4 flex flex-col items-center justify-between text-center gap-3">
+                        <span id="val-sub" class="font-digital text-xs font-extrabold px-2.5 py-1 rounded bg-[#39FF14] text-black tabular-nums">0 dB</span>
+                        <div class="eq-slider-wrapper">
+                            <input id="slider-sub" type="range" min="-12" max="12" value="0" oninput="updateEqBand('sub', this.value)" class="eq-vertical-slider" aria-label="60Hz">
+                        </div>
+                        <div>
+                            <div class="text-xs sm:text-sm font-extrabold text-white">Sub-Bass</div>
+                            <div class="font-digital text-[11px] text-blue-300 mt-0.5">60 Hz</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#04102B] border border-[#122C69] rounded-[16px] p-4 flex flex-col items-center justify-between text-center gap-3">
+                        <span id="val-lowmid" class="font-digital text-xs font-extrabold px-2.5 py-1 rounded bg-[#39FF14] text-black tabular-nums">0 dB</span>
+                        <div class="eq-slider-wrapper">
+                            <input id="slider-lowmid" type="range" min="-12" max="12" value="0" oninput="updateEqBand('lowmid', this.value)" class="eq-vertical-slider" aria-label="230Hz">
+                        </div>
+                        <div>
+                            <div class="text-xs sm:text-sm font-extrabold text-white">Low-Mid</div>
+                            <div class="font-digital text-[11px] text-blue-300 mt-0.5">230 Hz</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#04102B] border border-[#122C69] rounded-[16px] p-4 flex flex-col items-center justify-between text-center gap-3">
+                        <span id="val-mid" class="font-digital text-xs font-extrabold px-2.5 py-1 rounded bg-[#39FF14] text-black tabular-nums">0 dB</span>
+                        <div class="eq-slider-wrapper">
+                            <input id="slider-mid" type="range" min="-12" max="12" value="0" oninput="updateEqBand('mid', this.value)" class="eq-vertical-slider" aria-label="910Hz">
+                        </div>
+                        <div>
+                            <div class="text-xs sm:text-sm font-extrabold text-white">Mid-Punch</div>
+                            <div class="font-digital text-[11px] text-blue-300 mt-0.5">910 Hz</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#04102B] border border-[#122C69] rounded-[16px] p-4 flex flex-col items-center justify-between text-center gap-3">
+                        <span id="val-vocal" class="font-digital text-xs font-extrabold px-2.5 py-1 rounded bg-[#39FF14] text-black tabular-nums">0 dB</span>
+                        <div class="eq-slider-wrapper">
+                            <input id="slider-vocal" type="range" min="-12" max="12" value="0" oninput="updateEqBand('vocal', this.value)" class="eq-vertical-slider" aria-label="3.6kHz">
+                        </div>
+                        <div>
+                            <div class="text-xs sm:text-sm font-extrabold text-white">Presence</div>
+                            <div class="font-digital text-[11px] text-blue-300 mt-0.5">3.6 kHz</div>
+                        </div>
+                    </div>
+
+                    <div class="col-span-2 sm:col-span-1 bg-[#04102B] border border-[#122C69] rounded-[16px] p-4 flex flex-col items-center justify-between text-center gap-3">
+                        <span id="val-air" class="font-digital text-xs font-extrabold px-2.5 py-1 rounded bg-[#39FF14] text-black tabular-nums">0 dB</span>
+                        <div class="eq-slider-wrapper">
+                            <input id="slider-air" type="range" min="-12" max="12" value="0" oninput="updateEqBand('air', this.value)" class="eq-vertical-slider" aria-label="12kHz">
+                        </div>
+                        <div>
+                            <div class="text-xs sm:text-sm font-extrabold text-white">Air / Treble</div>
+                            <div class="font-digital text-[11px] text-blue-300 mt-0.5">12 kHz</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vúmetros Estéreo L / R Animados -->
+                <div class="bg-[#04102B] border border-[#122C69] rounded-[14px] p-4 space-y-3">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-extrabold text-white flex items-center gap-2">
+                            <i data-lucide="gauge" class="w-4 h-4 text-[#39FF14]"></i>
+                            Vúmetros Estéreo Master (L / R)
+                        </span>
+                        <span class="font-digital text-[#39FF14] font-bold">24-BIT / 48KHZ DSP</span>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-3">
+                            <span class="font-digital text-xs font-black text-[#39FF14] w-6">L</span>
+                            <div class="flex-1 h-3.5 bg-[#081C4A] rounded-full overflow-hidden p-0.5 border border-[#122C69]">
+                                <div id="vu-left" class="h-full rounded-full bg-gradient-to-r from-[#00D959] to-[#39FF14] transition-all duration-100" style="width: 8%;"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-digital text-xs font-black text-[#39FF14] w-6">R</span>
+                            <div class="flex-1 h-3.5 bg-[#081C4A] rounded-full overflow-hidden p-0.5 border border-[#122C69]">
+                                <div id="vu-right" class="h-full rounded-full bg-gradient-to-r from-[#00D959] to-[#39FF14] transition-all duration-100" style="width: 8%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PÁGINA 4: PROGRAMACIÓN DIARIA (DETECCIÓN AUTOMÁTICA + RECORDAR)   -->
+        <!-- ================================================================= -->
+        <section id="page-schedule" class="spa-page">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-[#06163A] text-[#39FF14] text-[10px] font-black uppercase tracking-widest mb-1">Página 04 • Parrilla Horaria</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#06163A] tracking-tight">Programación Oficial 24/7</h2>
+                </div>
+                <span class="px-4 py-2 rounded-[12px] bg-[#06163A] border-2 border-[#122C69] text-xs font-extrabold text-[#39FF14]">
+                    SINCRONIZADO CON TU HORA LOCAL
+                </span>
+            </div>
+
+            <div class="royal-module p-5 sm:p-7 flex flex-col gap-5">
+                <div class="pb-4 border-b border-[#122C69]">
+                    <p class="text-xs sm:text-sm text-blue-200">
+                        El bloque resaltado en <span class="text-[#39FF14] font-bold">verde fosforescente</span> está transmitiendo actualmente. Activa recordatorios en tus programas favoritos.
+                    </p>
+                </div>
+
+                <div id="schedule-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <!-- Renderizado dinámico -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- PÁGINA 5: CABINA EN VIVO (CHAT, SALUDOS, PETICIONES Y REACCIONES) -->
+        <!-- ================================================================= -->
+        <section id="page-booth" class="spa-page">
+            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-[#06163A] text-[#39FF14] text-[10px] font-black uppercase tracking-widest mb-1">Página 05 • Comunidad Global</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-[#06163A] tracking-tight">Cabina Interactiva en Vivo</h2>
+                </div>
+                <span id="messages-counter" class="px-4 py-2 rounded-[12px] bg-[#06163A] border-2 border-[#122C69] font-digital text-xs font-black text-[#39FF14]">
+                    4 MENSAJES EN VIVO
+                </span>
+            </div>
+
+            <div class="royal-module p-5 sm:p-7">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                    <!-- Formulario de Envío a Cabina -->
+                    <div class="lg:col-span-5 bg-[#04102B] border border-[#122C69] rounded-[16px] p-5 space-y-4">
+                        <div>
+                            <h3 class="text-lg font-black text-white flex items-center gap-2">
+                                <i data-lucide="mic" class="w-5 h-5 text-[#39FF14]"></i>
+                                <span>Envía tu Saludo o Petición</span>
+                            </h3>
+                            <p class="text-xs text-blue-200 mt-1">Tu mensaje aparecerá al instante en el muro en vivo.</p>
+                        </div>
+
+                        <form id="request-form" onsubmit="submitLiveRequest(event)" class="space-y-3">
+                            <div>
+                                <label for="req-name" class="block text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Nombre o Apodo</label>
+                                <input id="req-name" type="text" required maxlength="30" placeholder="Ej. Carlos Mendoza"
+                                    class="h-[44px] w-full px-3.5 rounded-[12px] bg-[#06163A] border border-[#1C449C] text-white text-sm placeholder-blue-300/40 focus:outline-none focus:border-[#39FF14]">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label for="req-country" class="block text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">País</label>
+                                    <select id="req-country"
+                                        class="h-[44px] w-full px-3 rounded-[12px] bg-[#06163A] border border-[#1C449C] text-white text-sm focus:outline-none focus:border-[#39FF14]">
+                                        <option value="🇲🇽 México">🇲🇽 México</option>
+                                        <option value="🇺🇸 Estados Unidos">🇺🇸 Estados Unidos</option>
+                                        <option value="🇨🇴 Colombia">🇨🇴 Colombia</option>
+                                        <option value="🇪🇸 España">🇪🇸 España</option>
+                                        <option value="🇦🇷 Argentina">🇦🇷 Argentina</option>
+                                        <option value="🇨🇱 Chile">🇨🇱 Chile</option>
+                                        <option value="🇵🇪 Perú">🇵🇪 Perú</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="req-category" class="block text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Tipo</label>
+                                    <select id="req-category"
+                                        class="h-[44px] w-full px-3 rounded-[12px] bg-[#06163A] border border-[#1C449C] text-white text-sm focus:outline-none focus:border-[#39FF14]">
+                                        <option value="Saludo"> Saludo</option>
+                                        <option value="Petición"> Petición Musical</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="req-message" class="block text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Mensaje en Vivo</label>
+                                <textarea id="req-message" rows="3" required maxlength="140" placeholder="Escribe tu saludo o canción solicitada..."
+                                    class="w-full p-3.5 rounded-[12px] bg-[#06163A] border border-[#1C449C] text-white text-sm placeholder-blue-300/40 focus:outline-none focus:border-[#39FF14] resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-nova-sub w-full h-[46px] font-black">
+                                <i data-lucide="send"></i>
+                                <span>PUBLICAR EN CABINA</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Muro Interactivo con Filtros y Reacciones -->
+                    <div class="lg:col-span-7 flex flex-col gap-3.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#122C69]">
+                            <span class="text-sm font-black text-white">Muro de Oyentes Conectados</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="filterBoothMessages('ALL', this)" class="booth-filter-btn btn-nova-sub active !h-[36px] !px-3 !text-xs">Todos</button>
+                                <button onclick="filterBoothMessages('Saludo', this)" class="booth-filter-btn btn-nova-sub !h-[36px] !px-3 !text-xs">Saludos</button>
+                                <button onclick="filterBoothMessages('Petición', this)" class="booth-filter-btn btn-nova-sub !h-[36px] !px-3 !text-xs">Peticiones</button>
+                            </div>
+                        </div>
+
+                        <div id="live-messages-feed" class="max-h-[430px] overflow-y-auto space-y-3 pr-1">
+                            <!-- Mensajes renderizados por JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MINI-PLAYER DOCK PERSISTENTE INFERIOR (VISIBLE EN PÁGINAS 2 A 5)      -->
+    <!-- ===================================================================== -->
+    <div id="mini-player-dock" class="dock-hidden fixed bottom-0 inset-x-0 z-40 bg-[#06163A] text-white border-t-4 border-[#39FF14] shadow-[0_-10px_30px_rgba(6,22,58,0.45)]">
+        <div class="max-w-[1280px] mx-auto px-[clamp(14px,2.5vw,28px)] py-2.5 flex flex-wrap items-center justify-between gap-3">
+
+            <div class="flex items-center gap-3 min-w-0 cursor-pointer" onclick="navigateToPage('page-live')">
+                <div class="w-10 h-10 rounded-[10px] bg-[#04102B] border border-[#39FF14] flex items-center justify-center shrink-0">
+                    <i data-lucide="radio" class="w-5 h-5 text-[#39FF14]"></i>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <span class="font-black text-xs sm:text-sm text-white truncate">RADIO UNIT / STREAM</span>
+                        <span class="px-2 py-0.5 rounded bg-[#39FF14] text-black font-black text-[9px] uppercase shrink-0">EN VIVO</span>
+                    </div>
+                    <p id="dock-subtitle" class="text-[11px] text-blue-200 truncate">Toca Play para escuchar la señal en tiempo real</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 ml-auto sm:ml-0">
+                <button id="dock-btn-play" onclick="togglePlay()" class="btn-nova-sub !h-[40px] !px-4 font-black">
+                    <i data-lucide="play" class="fill-current"></i>
+                    <span>PLAY</span>
+                </button>
+
+                <button id="dock-btn-mute" onclick="toggleMute()" class="btn-nova-sub !w-[40px] !h-[40px] !p-0" aria-label="Silenciar">
+                    <i data-lucide="volume-2"></i>
+                </button>
+
+                <div class="hidden md:flex items-center gap-2.5 w-[160px] h-[40px] px-3 rounded-[10px] bg-[#04102B] border border-[#122C69]">
+                    <input id="dock-volume-slider" type="range" min="0" max="100" value="85" oninput="changeVolume(this.value)" class="nova-slider" aria-label="Volumen Mini Reproductor">
+                    <span id="dock-volume-value" class="font-digital text-[11px] font-bold text-[#39FF14] w-8 text-right tabular-nums">85%</span>
+                </div>
+
+                <button onclick="navigateToPage('page-live')" class="btn-nova-sub !h-[40px] !px-3 hidden sm:inline-flex" title="Volver al Estudio Master">
+                    <i data-lucide="maximize-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-[#06163A] text-white border-t-4 border-[#39FF14] mt-8">
+        <div class="max-w-[1140px] mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-200">
+            <div class="flex items-center gap-2 font-black text-white">
+                <i data-lucide="radio" class="w-4 h-4 text-[#39FF14]"></i>
+                <span>RADIO UNIT / STREAM</span>
+            </div>
+            <p class="text-center">Transmisión Digital Global 24/7 • Todos los derechos reservados Por Leamsi Rec <span id="footer-year">2026</span></p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT COMPLETA Y ENCAPSULADA                              -->
+    <!-- ===================================================================== -->
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // =====================================================================
+        // 1. PRELOADER INICIAL (0% A 100%)
+        // =====================================================================
+        function initPreloader() {
+            const preloader = document.getElementById('preloader');
+            const bar = document.getElementById('preloader-bar');
+            const pct = document.getElementById('preloader-pct');
+            const subtitle = document.getElementById('preloader-subtitle');
+            let progress = 0;
+
+            const timer = setInterval(() => {
+                progress += Math.floor(Math.random() * 8) + 4;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(timer);
+
+                    bar.style.width = '100%';
+                    bar.style.backgroundColor = '#39FF14';
+                    bar.style.color = '#000000';
+                    pct.textContent = '100%';
+                    subtitle.textContent = '¡Señal Digital Conectada al 100%!';
+
+                    setTimeout(() => {
+                        preloader.style.opacity = '0';
+                        preloader.style.visibility = 'hidden';
+                        setTimeout(() => preloader.remove(), 550);
+                    }, 420);
+                } else {
+                    bar.style.width = `${progress}%`;
+                    pct.textContent = `${progress}%`;
+                    if (progress >= 65) {
+                        bar.style.backgroundColor = '#198734';
+                    }
+                }
+            }, 45);
+        }
+
+        // =====================================================================
+        // 2. NOTIFICACIONES TOAST
+        // =====================================================================
+        let toastTimeout = null;
+        function showToast(message, styleType = 'neon') {
+            const box = document.getElementById('toast-box');
+            const inner = document.getElementById('toast-inner');
+            const msgEl = document.getElementById('toast-message');
+            if (!box || !inner || !msgEl) return;
+
+            msgEl.textContent = message;
+            if (styleType === 'neon') {
+                inner.style.backgroundColor = '#39FF14';
+                inner.style.color = '#000000';
+                inner.style.borderColor = '#000000';
+            } else {
+                inner.style.backgroundColor = '#06163A';
+                inner.style.color = '#FFFFFF';
+                inner.style.borderColor = '#39FF14';
+            }
+
+            box.classList.remove('opacity-0', 'translate-y-[-10px]');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('opacity-0', 'translate-y-[-10px]');
+            }, 2800);
+        }
+
+        // =====================================================================
+        // 3. RELOJ DIGITAL LED EN TIEMPO REAL
+        // =====================================================================
+        function updateDigitalClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const ss = String(now.getSeconds()).padStart(2, '0');
+
+            const clockEl = document.getElementById('digital-clock');
+            const dateEl = document.getElementById('digital-date');
+            if (clockEl) clockEl.textContent = `${hh}:${mm}:${ss}`;
+            if (dateEl) {
+                const opts = { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' };
+                dateEl.textContent = now.toLocaleDateString('es-ES', opts).toUpperCase();
+            }
+            const yearEl = document.getElementById('footer-year');
+            if (yearEl) yearEl.textContent = now.getFullYear();
+        }
+        setInterval(updateDigitalClock, 1000);
+        updateDigitalClock();
+
+        // =====================================================================
+        // 4. NAVEGACIÓN ENTRE 5 PÁGINAS INDEPENDIENTES (SPA)
+        // =====================================================================
+        function navigateToPage(pageId, btnEl) {
+            document.querySelectorAll('.spa-page').forEach(sec => sec.classList.remove('active-page'));
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) targetPage.classList.add('active-page');
+
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.dataset.page === pageId) tab.classList.add('active');
+            });
+            if (btnEl) btnEl.classList.add('active');
+
+            const dock = document.getElementById('mini-player-dock');
+            if (dock) {
+                if (pageId === 'page-live') {
+                    dock.classList.add('dock-hidden');
+                    setTimeout(resizeVisualizer, 50);
+                } else {
+                    dock.classList.remove('dock-hidden');
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =====================================================================
+        // 5. REPRODUCTOR STREAM EN VIVO + WEB AUDIO API
+        // =====================================================================
+        const STREAM_URL = "https://stream.zeno.fm/ix1tdnufcj5vv";
+        const audioEl = document.getElementById('radio-stream');
+        let isPlaying = false;
+        let isMuted = false;
+        let lastVolume = 0.85;
+        let isHQ = true;
+        let liked = false;
+        let likeCount = 14820;
+
+        let audioCtx = null;
+        let analyser = null;
+        let sourceNode = null;
+        let subFilter = null;
+        let lowMidFilter = null;
+        let midFilter = null;
+        let vocalFilter = null;
+        let airFilter = null;
+        let webAudioReady = false;
+        let corsFallbackMode = false;
+
+        function initWebAudio() {
+            if (webAudioReady || corsFallbackMode) return;
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+                analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 128;
+
+                subFilter = audioCtx.createBiquadFilter();
+                subFilter.type = 'lowshelf';
+                subFilter.frequency.value = 60;
+
+                lowMidFilter = audioCtx.createBiquadFilter();
+                lowMidFilter.type = 'peaking';
+                lowMidFilter.frequency.value = 230;
+                lowMidFilter.Q.value = 1.1;
+
+                midFilter = audioCtx.createBiquadFilter();
+                midFilter.type = 'peaking';
+                midFilter.frequency.value = 910;
+                midFilter.Q.value = 1.1;
+
+                vocalFilter = audioCtx.createBiquadFilter();
+                vocalFilter.type = 'peaking';
+                vocalFilter.frequency.value = 3600;
+                vocalFilter.Q.value = 1.1;
+
+                airFilter = audioCtx.createBiquadFilter();
+                airFilter.type = 'highshelf';
+                airFilter.frequency.value = 12000;
+
+                sourceNode = audioCtx.createMediaElementSource(audioEl);
+                sourceNode
+                    .connect(subFilter)
+                    .connect(lowMidFilter)
+                    .connect(midFilter)
+                    .connect(vocalFilter)
+                    .connect(airFilter)
+                    .connect(analyser)
+                    .connect(audioCtx.destination);
+
+                webAudioReady = true;
+            } catch (e) {
+                corsFallbackMode = true;
+            }
+        }
+
+        audioEl.addEventListener('error', () => {
+            if (audioEl.getAttribute('crossorigin')) {
+                audioEl.removeAttribute('crossorigin');
+                corsFallbackMode = true;
+                audioEl.src = STREAM_URL;
+                audioEl.load();
+                if (isPlaying) {
+                    audioEl.play().catch(() => {});
+                }
+            }
+        });
+
+        async function togglePlay() {
+            const btn = document.getElementById('btn-play-pause');
+            const dockBtn = document.getElementById('dock-btn-play');
+            const dockSubtitle = document.getElementById('dock-subtitle');
+            const statusText = document.getElementById('player-status-text');
+            const disc = document.getElementById('vinyl-disc');
+            const badge = document.getElementById('on-air-badge');
+            const dot = document.getElementById('on-air-dot');
+            const onAirText = document.getElementById('on-air-text');
+
+            if (!isPlaying) {
+                try {
+                    statusText.textContent = "CONECTANDO SEÑAL SATELITAL...";
+                    if (dockSubtitle) dockSubtitle.textContent = "Conectando señal en vivo...";
+                    initWebAudio();
+                    if (audioCtx && audioCtx.state === 'suspended') {
+                        await audioCtx.resume();
+                    }
+
+                    if (!audioEl.src || audioEl.src === window.location.href) {
+                        audioEl.src = STREAM_URL;
+                    }
+                    audioEl.volume = isMuted ? 0 : lastVolume;
+                    await audioEl.play();
+
+                    isPlaying = true;
+                    btn.classList.add('active', 'pulse-neon');
+                    btn.innerHTML = `<i data-lucide="pause" class="fill-current"></i><span>PAUSAR STREAM</span>`;
+                    if (dockBtn) {
+                        dockBtn.classList.add('active');
+                        dockBtn.innerHTML = `<i data-lucide="pause" class="fill-current"></i><span>PAUSA</span>`;
+                    }
+                    lucide.createIcons();
+
+                    statusText.textContent = "EN VIVO • TRANSMITIENDO AUDIO HD";
+                    if (dockSubtitle) dockSubtitle.textContent = "Transmitiendo en vivo • Señal Digital HD";
+                    disc.classList.remove('vinyl-paused');
+
+                    badge.style.backgroundColor = '#39FF14';
+                    badge.style.color = '#000000';
+                    badge.style.borderColor = '#39FF14';
+                    dot.className = 'w-2 h-2 rounded-full bg-black animate-ping shrink-0';
+                    onAirText.textContent = 'EN VIVO';
+
+                    showToast("Conectado en vivo a RADIO UNIT", "neon");
+                } catch (err) {
+                    statusText.textContent = "TOCA PLAY PARA INICIAR AUDIO";
+                    if (dockSubtitle) dockSubtitle.textContent = "Toca Play para iniciar transmisión";
+                    showToast("Presiona Play nuevamente para habilitar el audio", "dark");
+                }
+            } else {
+                audioEl.pause();
+                isPlaying = false;
+                btn.classList.remove('active', 'pulse-neon');
+                btn.innerHTML = `<i data-lucide="play" class="fill-current"></i><span>PLAY EN VIVO</span>`;
+                if (dockBtn) {
+                    dockBtn.classList.remove('active');
+                    dockBtn.innerHTML = `<i data-lucide="play" class="fill-current"></i><span>PLAY</span>`;
+                }
+                lucide.createIcons();
+
+                statusText.textContent = "DETENIDO • TRANSMISIÓN EN PAUSA";
+                if (dockSubtitle) dockSubtitle.textContent = "Transmisión en pausa";
+                disc.classList.add('vinyl-paused');
+
+                badge.style.backgroundColor = '#04102B';
+                badge.style.color = '#FFFFFF';
+                badge.style.borderColor = '#1C449C';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+                onAirText.textContent = 'PAUSA';
+            }
+        }
+
+        function stopStream() {
+            audioEl.pause();
+            audioEl.src = "";
+            audioEl.load();
+            isPlaying = false;
+
+            const btn = document.getElementById('btn-play-pause');
+            const dockBtn = document.getElementById('dock-btn-play');
+            btn.classList.remove('active', 'pulse-neon');
+            btn.innerHTML = `<i data-lucide="play" class="fill-current"></i><span>PLAY EN VIVO</span>`;
+            if (dockBtn) {
+                dockBtn.classList.remove('active');
+                dockBtn.innerHTML = `<i data-lucide="play" class="fill-current"></i><span>PLAY</span>`;
+            }
+            lucide.createIcons();
+
+            document.getElementById('player-status-text').textContent = "DETENIDO • BUFFER RECARGADO";
+            const dockSubtitle = document.getElementById('dock-subtitle');
+            if (dockSubtitle) dockSubtitle.textContent = "Señal detenida • Listo para reproducir";
+            document.getElementById('vinyl-disc').classList.add('vinyl-paused');
+
+            const badge = document.getElementById('on-air-badge');
+            badge.style.backgroundColor = '#04102B';
+            badge.style.color = '#FFFFFF';
+            badge.style.borderColor = '#1C449C';
+            document.getElementById('on-air-dot').className = 'w-2 h-2 rounded-full bg-slate-400 shrink-0';
+            document.getElementById('on-air-text').textContent = 'LISTO';
+
+            showToast("Transmisión detenida y buffer reiniciado", "dark");
+        }
+
+        function changeVolume(val) {
+            const num = Number(val);
+            lastVolume = num / 100;
+            audioEl.volume = lastVolume;
+
+            const mainSlider = document.getElementById('volume-slider');
+            const dockSlider = document.getElementById('dock-volume-slider');
+            if (mainSlider) mainSlider.value = num;
+            if (dockSlider) dockSlider.value = num;
+
+            document.getElementById('volume-value').textContent = `${num}%`;
+            const dockVal = document.getElementById('dock-volume-value');
+            if (dockVal) dockVal.textContent = `${num}%`;
+
+            const btnMute = document.getElementById('btn-mute');
+            const dockMute = document.getElementById('dock-btn-mute');
+            if (num === 0) {
+                isMuted = true;
+                btnMute.classList.add('active');
+                btnMute.innerHTML = `<i data-lucide="volume-x"></i>`;
+                if (dockMute) {
+                    dockMute.classList.add('active');
+                    dockMute.innerHTML = `<i data-lucide="volume-x"></i>`;
+                }
+            } else {
+                isMuted = false;
+                btnMute.classList.remove('active');
+                btnMute.innerHTML = `<i data-lucide="volume-2"></i>`;
+                if (dockMute) {
+                    dockMute.classList.remove('active');
+                    dockMute.innerHTML = `<i data-lucide="volume-2"></i>`;
+                }
+            }
+            lucide.createIcons();
+        }
+
+        function toggleMute() {
+            const btnMute = document.getElementById('btn-mute');
+            const dockMute = document.getElementById('dock-btn-mute');
+            const slider = document.getElementById('volume-slider');
+            const dockSlider = document.getElementById('dock-volume-slider');
+            isMuted = !isMuted;
+
+            if (isMuted) {
+                audioEl.volume = 0;
+                btnMute.classList.add('active');
+                btnMute.innerHTML = `<i data-lucide="volume-x"></i>`;
+                if (dockMute) {
+                    dockMute.classList.add('active');
+                    dockMute.innerHTML = `<i data-lucide="volume-x"></i>`;
+                }
+                document.getElementById('volume-value').textContent = 'MUTE';
+                const dockVal = document.getElementById('dock-volume-value');
+                if (dockVal) dockVal.textContent = 'MUTE';
+            } else {
+                audioEl.volume = lastVolume > 0 ? lastVolume : 0.75;
+                const pct = Math.round(audioEl.volume * 100);
+                slider.value = pct;
+                if (dockSlider) dockSlider.value = pct;
+                btnMute.classList.remove('active');
+                btnMute.innerHTML = `<i data-lucide="volume-2"></i>`;
+                if (dockMute) {
+                    dockMute.classList.remove('active');
+                    dockMute.innerHTML = `<i data-lucide="volume-2"></i>`;
+                }
+                document.getElementById('volume-value').textContent = `${pct}%`;
+                const dockVal = document.getElementById('dock-volume-value');
+                if (dockVal) dockVal.textContent = `${pct}%`;
+            }
+            lucide.createIcons();
+        }
+
+        function toggleAudioQuality() {
+            isHQ = !isHQ;
+            const btn = document.getElementById('btn-quality');
+            const txt = document.getElementById('quality-btn-text');
+            const badge = document.getElementById('stream-quality-badge');
+
+            if (isHQ) {
+                txt.textContent = "Calidad: HQ";
+                badge.textContent = "HQ • 320 KBPS";
+                btn.classList.remove('active');
+                showToast("Modo Alta Fidelidad HQ (320 kbps) activado", "neon");
+            } else {
+                txt.textContent = "Calidad: ECO";
+                badge.textContent = "ECO • 128 KBPS";
+                btn.classList.add('active');
+                showToast("Modo Ahorro ECO (128 kbps) activado", "dark");
+            }
+        }
+
+        // Temporizador de apagado (Sleep Timer)
+        const sleepOptions = [0, 15, 30, 60];
+        let sleepIndex = 0;
+        let sleepSecondsLeft = 0;
+        let sleepTimerInterval = null;
+
+        function cycleSleepTimer() {
+            sleepIndex = (sleepIndex + 1) % sleepOptions.length;
+            const mins = sleepOptions[sleepIndex];
+            const btn = document.getElementById('btn-sleep');
+            const txt = document.getElementById('sleep-btn-text');
+
+            clearInterval(sleepTimerInterval);
+
+            if (mins === 0) {
+                sleepSecondsLeft = 0;
+                btn.classList.remove('active');
+                txt.textContent = "Sleep: OFF";
+                showToast("Temporizador de apagado desactivado", "dark");
+            } else {
+                sleepSecondsLeft = mins * 60;
+                btn.classList.add('active');
+                updateSleepLabel();
+                showToast(`Sleep Timer activado: ${mins} minutos`, "neon");
+
+                sleepTimerInterval = setInterval(() => {
+                    sleepSecondsLeft--;
+                    updateSleepLabel();
+                    if (sleepSecondsLeft <= 0) {
+                        clearInterval(sleepTimerInterval);
+                        sleepIndex = 0;
+                        btn.classList.remove('active');
+                        txt.textContent = "Sleep: OFF";
+                        stopStream();
+                        showToast("Sleep Timer finalizado. Transmisión apagada.", "neon");
+                    }
+                }, 1000);
+            }
+        }
+
+        function updateSleepLabel() {
+            const m = String(Math.floor(sleepSecondsLeft / 60)).padStart(2, '0');
+            const s = String(sleepSecondsLeft % 60).padStart(2, '0');
+            document.getElementById('sleep-btn-text').textContent = `Sleep ${m}:${s}`;
+        }
+
+        function toggleLikeStation() {
+            liked = !liked;
+            const btn = document.getElementById('btn-like');
+            const countEl = document.getElementById('like-count');
+            if (liked) {
+                likeCount++;
+                btn.classList.add('active');
+                showToast("¡Gracias por apoyar a RADIO  UNIT!", "neon");
+            } else {
+                likeCount--;
+                btn.classList.remove('active');
+            }
+            countEl.textContent = (likeCount / 1000).toFixed(2) + "K";
+        }
+
+        function shareStation() {
+            const shareText = "Escucha RADIO UNIT / STREAM en vivo: " + window.location.href;
+            const tempInput = document.createElement('input');
+            tempInput.value = shareText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast("¡Enlace copiado al portapapeles!", "neon");
+            } catch (e) {
+                showToast("Comparte RADIO UNIT con tus amigos", "neon");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // =====================================================================
+        // 6. VISUALIZADOR DE ESPECTRO EN CANVAS
+        // =====================================================================
+        const vizCanvas = document.getElementById('audio-visualizer');
+        const vizCtx = vizCanvas.getContext('2d');
+        let barLevels = new Array(44).fill(5);
+
+        function resizeVisualizer() {
+            if (!vizCanvas) return;
+            const rect = vizCanvas.parentElement.getBoundingClientRect();
+            vizCanvas.width = Math.max(100, Math.floor(rect.width));
+            vizCanvas.height = Math.max(40, Math.floor(rect.height));
+        }
+        window.addEventListener('resize', resizeVisualizer);
+
+        function renderVisualizer() {
+            const w = vizCanvas.width;
+            const h = vizCanvas.height;
+            vizCtx.clearRect(0, 0, w, h);
+
+            const barCount = 44;
+            const gap = 3;
+            const barW = Math.max(2, (w - gap * (barCount - 1)) / barCount);
+
+            let freqData = null;
+            let hasSignal = false;
+
+            if (webAudioReady && analyser && isPlaying && !corsFallbackMode) {
+                freqData = new Uint8Array(analyser.frequencyBinCount);
+                analyser.getByteFrequencyData(freqData);
+                for (let i = 0; i < 16; i++) {
+                    if (freqData[i] > 5) { hasSignal = true; break; }
+                }
+            }
+
+            const t = Date.now() * 0.0065;
+
+            for (let i = 0; i < barCount; i++) {
+                let target = 5;
+                if (isPlaying) {
+                    if (hasSignal && freqData) {
+                        const val = freqData[i % freqData.length] || 0;
+                        target = Math.max(6, (val / 255) * (h - 6));
+                    } else {
+                        const w1 = Math.sin(t + i * 0.34) * 0.5 + 0.5;
+                        const w2 = Math.cos(t * 1.35 - i * 0.24) * 0.5 + 0.5;
+                        const boost = i < 10 ? 1.2 : 0.95;
+                        target = Math.max(8, (w1 * 0.58 + w2 * 0.42) * (h - 8) * boost);
+                    }
+                } else {
+                    target = 4 + Math.sin(t * 0.45 + i * 0.3) * 1.5;
+                }
+
+                barLevels[i] += (target - barLevels[i]) * 0.28;
+                const bh = Math.min(h - 2, barLevels[i]);
+                const x = i * (barW + gap);
+                const y = h - bh;
+
+                const grad = vizCtx.createLinearGradient(0, h, 0, y);
+                grad.addColorStop(0, '#122C69');
+                grad.addColorStop(0.55, '#00D959');
+                grad.addColorStop(1, '#39FF14');
+
+                vizCtx.fillStyle = isPlaying ? grad : '#122C69';
+                vizCtx.beginPath();
+                vizCtx.roundRect(x, y, barW, bh, [3, 3, 0, 0]);
+                vizCtx.fill();
+            }
+
+            // Vúmetros Estéreo L / R en Consola DSP
+            const vuL = document.getElementById('vu-left');
+            const vuR = document.getElementById('vu-right');
+            if (vuL && vuR) {
+                if (isPlaying && !isMuted) {
+                    const avg = barLevels.slice(0, 12).reduce((a, b) => a + b, 0) / 12;
+                    const pctL = Math.min(98, Math.max(18, Math.round((avg / Math.max(1, h)) * 115)));
+                    const pctR = Math.min(98, Math.max(15, pctL + Math.round(Math.sin(t * 2.1) * 7)));
+                    vuL.style.width = `${pctL}%`;
+                    vuR.style.width = `${pctR}%`;
+                } else {
+                    vuL.style.width = '6%';
+                    vuR.style.width = '6%';
+                }
+            }
+
+            requestAnimationFrame(renderVisualizer);
+        }
+
+        // =====================================================================
+        // 7. ECUALIZADOR DSP DE 5 BANDAS + PRESETS
+        // =====================================================================
+        const eqPresets = {
+            flat:  { sub: 0,  lowmid: 0,  mid: 0,  vocal: 0,  air: 0,  label: 'FLAT' },
+            bass:  { sub: 9,  lowmid: 4,  mid: -2, vocal: 1,  air: 2,  label: 'BASS BOOST' },
+            vocal: { sub: -3, lowmid: 1,  mid: 4,  vocal: 8,  air: 4,  label: 'VOCAL' },
+            club:  { sub: 8,  lowmid: 2,  mid: -3, vocal: 3,  air: 7,  label: 'CLUB' },
+            rock:  { sub: 6,  lowmid: 2,  mid: -2, vocal: 5,  air: 7,  label: 'ROCK' }
+        };
+
+        function updateEqBand(band, value) {
+            const num = Number(value);
+            const formatted = `${num > 0 ? '+' : ''}${num} dB`;
+            if (band === 'sub') {
+                document.getElementById('val-sub').textContent = formatted;
+                if (subFilter) subFilter.gain.value = num;
+            } else if (band === 'lowmid') {
+                document.getElementById('val-lowmid').textContent = formatted;
+                if (lowMidFilter) lowMidFilter.gain.value = num;
+            } else if (band === 'mid') {
+                document.getElementById('val-mid').textContent = formatted;
+                if (midFilter) midFilter.gain.value = num;
+            } else if (band === 'vocal') {
+                document.getElementById('val-vocal').textContent = formatted;
+                if (vocalFilter) vocalFilter.gain.value = num;
+            } else if (band === 'air') {
+                document.getElementById('val-air').textContent = formatted;
+                if (airFilter) airFilter.gain.value = num;
+            }
+        }
+
+        function applyEqPreset(key, btnEl) {
+            const p = eqPresets[key];
+            if (!p) return;
+
+            document.querySelectorAll('.eq-preset-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+
+            document.getElementById('slider-sub').value = p.sub;
+            document.getElementById('slider-lowmid').value = p.lowmid;
+            document.getElementById('slider-mid').value = p.mid;
+            document.getElementById('slider-vocal').value = p.vocal;
+            document.getElementById('slider-air').value = p.air;
+
+            updateEqBand('sub', p.sub);
+            updateEqBand('lowmid', p.lowmid);
+            updateEqBand('mid', p.mid);
+            updateEqBand('vocal', p.vocal);
+            updateEqBand('air', p.air);
+
+            document.getElementById('eq-engine-status').textContent = `PRESET ACTIVO: ${p.label}`;
+            showToast(`Ecualizador ajustado a ${p.label}`, "neon");
+        }
+
+        // =====================================================================
+        // 8. RADAR GLOBAL DE AUDIENCIA (1,048,500+ OYENTES)
+        // =====================================================================
+        const countriesData = [
+            { name: 'México',         flag: '🇲🇽', count: 324850, angle: 0.7, dist: 0.42 },
+            { name: 'Estados Unidos', flag: '🇺🇸', count: 258420, angle: 5.5, dist: 0.56 },
+            { name: 'Colombia',       flag: '🇨🇴', count: 141930, angle: 1.5, dist: 0.64 },
+            { name: 'España',         flag: '🇪🇸', count: 118410, angle: 4.1, dist: 0.72 },
+            { name: 'Argentina',      flag: '🇦🇷', count: 94640,  angle: 2.3, dist: 0.78 },
+            { name: 'Chile',          flag: '🇨🇱', count: 60120,  angle: 3.1, dist: 0.48 },
+            { name: 'Perú',           flag: '🇵🇪', count: 50370,  angle: 1.9, dist: 0.34 }
+        ];
+
+        function renderCountriesList() {
+            const container = document.getElementById('countries-list');
+            const total = countriesData.reduce((sum, c) => sum + c.count, 0);
+            document.getElementById('global-listeners-count').textContent = total.toLocaleString('en-US');
+
+            const sorted = [...countriesData].sort((a, b) => b.count - a.count);
+
+            container.innerHTML = sorted.map((c, idx) => {
+                const pct = ((c.count / total) * 100).toFixed(1);
+                return `
+                    <div class="bg-[#04102B] border border-[#122C69] rounded-[12px] px-3.5 py-2.5">
+                        <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="font-digital text-[11px] font-black px-1.5 py-0.5 rounded bg-[#0B245E] text-[#39FF14] shrink-0">#${idx + 1}</span>
+                                <span class="text-sm shrink-0">${c.flag}</span>
+                                <span class="font-extrabold text-white truncate">${c.name}</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 shrink-0 tabular-nums">
+                                <span class="font-digital text-[11px] text-blue-300">${pct}%</span>
+                                <span class="font-digital font-extrabold text-[#39FF14]">${c.count.toLocaleString('en-US')}</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-2 bg-[#081C4A] rounded-full overflow-hidden">
+                            <div class="h-full bg-[#39FF14] rounded-full transition-all duration-700" style="width: ${Math.min(100, pct * 2.5)}%;"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        setInterval(() => {
+            countriesData.forEach(c => {
+                const delta = Math.floor((Math.random() - 0.45) * 350);
+                c.count = Math.max(40000, c.count + delta);
+            });
+            renderCountriesList();
+        }, 2400);
+
+        const radarCanvas = document.getElementById('listeners-radar-canvas');
+        const radarCtx = radarCanvas.getContext('2d');
+        let radarAngle = 0;
+
+        function animateRadar() {
+            const parentW = radarCanvas.parentElement.clientWidth - 16;
+            if (parentW > 0 && radarCanvas.width !== parentW) {
+                radarCanvas.width = parentW;
+                radarCanvas.height = parentW;
+            }
+
+            const w = radarCanvas.width;
+            const h = radarCanvas.height;
+            const cx = w / 2;
+            const cy = h / 2;
+            const maxR = Math.max(20, (w / 2) - 8);
+
+            radarCtx.clearRect(0, 0, w, h);
+
+            radarCtx.strokeStyle = 'rgba(57, 255, 20, 0.25)';
+            radarCtx.lineWidth = 1;
+            for (let r = 1; r <= 4; r++) {
+                radarCtx.beginPath();
+                radarCtx.arc(cx, cy, (maxR / 4) * r, 0, Math.PI * 2);
+                radarCtx.stroke();
+            }
+
+            radarCtx.beginPath();
+            radarCtx.moveTo(cx - maxR, cy);
+            radarCtx.lineTo(cx + maxR, cy);
+            radarCtx.moveTo(cx, cy - maxR);
+            radarCtx.lineTo(cx, cy + maxR);
+            radarCtx.stroke();
+
+            radarAngle = (radarAngle + 0.032) % (Math.PI * 2);
+            radarCtx.save();
+            radarCtx.translate(cx, cy);
+            radarCtx.rotate(radarAngle);
+
+            const grad = radarCtx.createLinearGradient(0, 0, maxR, 0);
+            grad.addColorStop(0, 'rgba(57, 255, 20, 0.45)');
+            grad.addColorStop(1, 'rgba(57, 255, 20, 0.02)');
+            radarCtx.fillStyle = grad;
+            radarCtx.beginPath();
+            radarCtx.moveTo(0, 0);
+            radarCtx.arc(0, 0, maxR, -0.45, 0);
+            radarCtx.closePath();
+            radarCtx.fill();
+
+            radarCtx.strokeStyle = '#39FF14';
+            radarCtx.lineWidth = 2;
+            radarCtx.beginPath();
+            radarCtx.moveTo(0, 0);
+            radarCtx.lineTo(maxR, 0);
+            radarCtx.stroke();
+            radarCtx.restore();
+
+            const pulse = (Math.sin(Date.now() * 0.005) + 1) * 0.5;
+            countriesData.forEach(c => {
+                const px = cx + Math.cos(c.angle) * (maxR * c.dist);
+                const py = cy + Math.sin(c.angle) * (maxR * c.dist);
+
+                radarCtx.fillStyle = 'rgba(57, 255, 20, 0.3)';
+                radarCtx.beginPath();
+                radarCtx.arc(px, py, 5 + pulse * 4, 0, Math.PI * 2);
+                radarCtx.fill();
+
+                radarCtx.fillStyle = '#39FF14';
+                radarCtx.beginPath();
+                radarCtx.arc(px, py, 3, 0, Math.PI * 2);
+                radarCtx.fill();
+            });
+
+            requestAnimationFrame(animateRadar);
+        }
+
+        // =====================================================================
+        // 9. PROGRAMACIÓN OFICIAL + DETECCIÓN AUTOMÁTICA DE PROGRAMA AL AIRE
+        // =====================================================================
+        const dailyPrograms = [
+            { id: 1, start: 0,  end: 6,  time: "00:00 - 06:00", title: "Nova Midnight Lounge", host: "DJ Signal AI", genre: "Chill & Deep House", reminder: false },
+            { id: 2, start: 6,  end: 10, time: "06:00 - 10:00", title: "Despierta con Energía", host: "Sofía Valdés", genre: "Pop & Morning Hits", reminder: false },
+            { id: 3, start: 10, end: 14, time: "10:00 - 14:00", title: "Frecuencia Top Global", host: "Mateo Ríos", genre: "Top 40 Internacional", reminder: false },
+            { id: 4, start: 14, end: 18, time: "14:00 - 18:00", title: "Conexión Radio 24/7", host: "Radio Unit", genre: "Musica Predicas Conferencias y mas...", reminder: false },
+            { id: 5, start: 18, end: 21, time: "18:00 - 21:00", title: "Drive Time Mix", host: "DJ Nova", genre: "Dance & Remixes", reminder: false },
+            { id: 6, start: 21, end: 24, time: "21:00 - 00:00", title: "Noches de Estudio", host: "Andrés Soler", genre: "Electrónica & Synth", reminder: false }
+        ];
+
+        function toggleProgramReminder(id) {
+            const prog = dailyPrograms.find(p => p.id === id);
+            if (!prog) return;
+            prog.reminder = !prog.reminder;
+            renderSchedule();
+            if (prog.reminder) {
+                showToast(`Recordatorio activado para "${prog.title}" (${prog.time})`, "neon");
+            } else {
+                showToast(`Recordatorio cancelado para "${prog.title}"`, "dark");
+            }
+        }
+
+        function renderSchedule() {
+            const currentHour = new Date().getHours();
+            const container = document.getElementById('schedule-list');
+
+            container.innerHTML = dailyPrograms.map(prog => {
+                const isLive = currentHour >= prog.start && currentHour < prog.end;
+                if (isLive) {
+                    const showTitleEl = document.getElementById('current-show-title');
+                    const showHostEl = document.getElementById('current-show-host');
+                    if (showTitleEl) showTitleEl.textContent = prog.title;
+                    if (showHostEl) showHostEl.textContent = `Conducción: ${prog.host} • ${prog.genre}`;
+                }
+
+                return `
+                    <div class="p-4 rounded-[16px] border-2 flex flex-col justify-between gap-3 transition-all ${
+                        isLive
+                        ? 'bg-[#39FF14] text-black border-[#39FF14] shadow-lg'
+                        : 'bg-[#04102B] text-white border-[#122C69]'
+                    }">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="font-digital text-xs font-extrabold px-2.5 py-1.5 rounded-[10px] shrink-0 tabular-nums ${
+                                isLive ? 'bg-black text-[#39FF14]' : 'bg-[#0B245E] text-[#39FF14]'
+                            }">${prog.time}</span>
+
+                            ${isLive
+                                ? '<span class="px-2.5 py-1 rounded-md bg-black text-[#39FF14] text-[10px] font-black uppercase tracking-wider whitespace-nowrap">EN VIVO</span>'
+                                : `<button onclick="toggleProgramReminder(${prog.id})" class="btn-nova-sub !h-[34px] !px-3 !text-xs ${prog.reminder ? 'active' : ''}">
+                                        <i data-lucide="${prog.reminder ? 'bell-ring' : 'bell'}"></i>
+                                        <span>${prog.reminder ? 'Recordado' : 'Recordar'}</span>
+                                   </button>`
+                            }
+                        </div>
+
+                        <div>
+                            <h3 class="font-black text-base sm:text-lg leading-tight">${prog.title}</h3>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5 text-xs font-semibold ${isLive ? 'text-black/80' : 'text-blue-300'}">
+                                <span>Conducción: ${prog.host}</span>
+                                <span class="px-2 py-0.5 rounded ${isLive ? 'bg-black/15 text-black' : 'bg-[#081C4A] text-[#39FF14]'}">${prog.genre}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // =====================================================================
+        // 10. CABINA INTERACTIVA EN VIVO (SALUDOS, PETICIONES Y REACCIONES)
+        // =====================================================================
+        let boothFilter = 'ALL';
+        const liveMessages = [
+            { id: 101, name: "Alejandro Torres", country: "🇲🇽 México", category: "Saludo", text: "¡Excelente calidad de sonido desde Guadalajara! Saludos a toda la cabina.", time: "Hace 1 min", likes: 14, fires: 8, liked: false, fired: false },
+            { id: 102, name: "Lucía Fernández", country: "🇪🇸 España", category: "Petición", text: "Escuchando RADIO UNIT desde Madrid, ¿pueden poner un remix electrónico?", time: "Hace 3 min", likes: 11, fires: 6, liked: false, fired: false },
+            { id: 103, name: "Sebastián Gómez", country: "🇨🇴 Colombia", category: "Saludo", text: "¡Un saludo enorme para Medellín! Súbanle al volumen.", time: "Hace 5 min", likes: 18, fires: 10, liked: false, fired: false },
+            { id: 104, name: "Camila Rojas", country: "🇦🇷 Argentina", category: "Petición", text: "¡Increíble programación sin cortes desde Buenos Aires! Pido el Top #1.", time: "Hace 8 min", likes: 9, fires: 5, liked: false, fired: false }
+        ];
+
+        function filterBoothMessages(filterType, btnEl) {
+            boothFilter = filterType;
+            document.querySelectorAll('.booth-filter-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderLiveMessages();
+        }
+
+        function toggleMessageReaction(id, type) {
+            const msg = liveMessages.find(m => m.id === id);
+            if (!msg) return;
+            if (type === 'like') {
+                msg.liked = !msg.liked;
+                msg.likes += msg.liked ? 1 : -1;
+            } else if (type === 'fire') {
+                msg.fired = !msg.fired;
+                msg.fires += msg.fired ? 1 : -1;
+            }
+            renderLiveMessages();
+        }
+
+        function renderLiveMessages() {
+            const feed = document.getElementById('live-messages-feed');
+            const filtered = boothFilter === 'ALL'
+                ? liveMessages
+                : liveMessages.filter(m => m.category === boothFilter);
+
+            document.getElementById('messages-counter').textContent = `${liveMessages.length} MENSAJES EN VIVO`;
+
+            feed.innerHTML = filtered.map((m, i) => `
+                <div class="p-4 rounded-[14px] bg-[#04102B] border ${i === 0 ? 'border-[#39FF14]' : 'border-[#122C69]'} space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="font-extrabold text-[#39FF14] truncate">${m.name}</span>
+                            <span class="text-white font-semibold">${m.country}</span>
+                            <span class="px-2 py-0.5 rounded bg-[#0B245E] text-[#39FF14] text-[10px] font-bold">${m.category}</span>
+                        </div>
+                        <span class="font-digital text-[10px] text-blue-300 shrink-0">${m.time}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-white/95 leading-snug break-words">${m.text}</p>
+                    <div class="pt-1 flex items-center justify-end gap-2">
+                        <button onclick="toggleMessageReaction(${m.id}, 'like')" class="btn-nova-sub !h-[32px] !px-3 !text-xs ${m.liked ? 'active' : ''}">
+                            <i data-lucide="heart"></i>
+                            <span class="tabular-nums">${m.likes}</span>
+                        </button>
+                        <button onclick="toggleMessageReaction(${m.id}, 'fire')" class="btn-nova-sub !h-[32px] !px-3 !text-xs ${m.fired ? 'active' : ''}">
+                            <i data-lucide="flame"></i>
+                            <span class="tabular-nums">${m.fires}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function submitLiveRequest(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('req-name');
+            const countryInput = document.getElementById('req-country');
+            const categoryInput = document.getElementById('req-category');
+            const msgInput = document.getElementById('req-message');
+
+            const name = nameInput.value.trim();
+            const country = countryInput.value;
+            const category = categoryInput.value;
+            const text = msgInput.value.trim();
+            if (!name || !text) return;
+
+            liveMessages.unshift({
+                id: Date.now(),
+                name: escapeHTML(name),
+                country: country,
+                category: category,
+                text: escapeHTML(text),
+                time: "AHORA",
+                likes: 1,
+                fires: 1,
+                liked: true,
+                fired: false
+            });
+
+            renderLiveMessages();
+            msgInput.value = "";
+            showToast("¡Tu mensaje fue publicado en la cabina en vivo!", "neon");
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>"']/g, tag => ({
+                '&': '&', '<': '<', '>': '>', '"': '"', "'": ''
+            }[tag]));
+        }
+
+        // =====================================================================
+        // INICIALIZACIÓN AL CARGAR LA VENTANA
+        // =====================================================================
+        window.onload = function () {
+            initPreloader();
+            resizeVisualizer();
+            renderVisualizer();
+            renderCountriesList();
+            animateRadar();
+            renderSchedule();
+            renderLiveMessages();
+        };
+    </script>
+</body>
+</html>
