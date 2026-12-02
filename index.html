@@ -762,97 +762,395 @@
         <!-- ================================================================= -->
         <!-- PÁGINA 5: CABINA EN VIVO (CHAT, SALUDOS, PETICIONES Y REACCIONES) -->
         <!-- ================================================================= -->
-        <section id="page-booth" class="spa-page">
-            <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RADIO UNIT / STREAM | Cabina en Vivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #ffffff; color: #06163A; }
+        .font-digital { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+        .royal-module {
+            background: linear-gradient(155deg, #06163A 0%, #091F52 100%);
+            border: 2px solid #122C69;
+            border-radius: 16px;
+            color: #ffffff;
+        }
+        .btn-nova-sub {
+            background-color: #0B245E;
+            color: #ffffff;
+            border: 1.5px solid #1C449C;
+            border-radius: 12px;
+            padding: 0 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+        .btn-nova-sub:hover, .btn-nova-sub.active {
+            background-color: #39FF14 !important;
+            color: #000000 !important;
+            border-color: #39FF14 !important;
+        }
+    </style>
+</head>
+<body>
+    <header class="sticky top-0 z-30 bg-[#06163A] text-white border-b-4 border-[#39FF14]">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#04102B] border-2 border-[#39FF14] flex items-center justify-center">
+                    <i data-lucide="radio" class="w-5 h-5 text-[#39FF14]"></i>
+                </div>
                 <div>
-                    <span class="inline-block px-2.5 py-1 rounded-md bg-[#06163A] text-[#39FF14] text-[10px] font-black uppercase tracking-widest mb-1">Página 05 • Comunidad Global</span>
-                    <h2 class="text-2xl sm:text-3xl font-black text-[#06163A] tracking-tight">Cabina Interactiva en Vivo</h2>
+                    <div class="flex items-center gap-2">
+                        <span class="font-black text-base">RADIO UNIT</span>
+                        <span class="px-2 py-0.5 text-[10px] font-black rounded bg-[#04102B] text-[#39FF14] border border-[#39FF14]">EN VIVO</span>
+                    </div>
+                    <p class="text-[11px] text-blue-200">Cabina Conectada a Google Sheets</p>
                 </div>
-                <span id="messages-counter" class="px-4 py-2 rounded-[12px] bg-[#06163A] border-2 border-[#122C69] font-digital text-xs font-black text-[#39FF14]">
-                    4 MENSAJES EN VIVO
-                </span>
             </div>
+            <div id="digital-clock" class="font-digital text-sm font-extrabold px-3 py-2 rounded-xl bg-[#04102B] border border-[#122C69] text-[#39FF14]">00:00:00</div>
+        </div>
+    </header>
 
-            <div class="royal-module p-5 sm:p-7">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <main class="max-w-6xl mx-auto p-4 sm:p-6">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-2xl font-black text-[#06163A]">Cabina Interactiva en Vivo</h2>
+            <div class="flex items-center gap-2">
+                <span id="sync-status" class="px-3 py-1.5 rounded-xl bg-[#04102B] text-blue-200 font-digital text-xs">CONECTANDO...</span>
+                <span id="messages-counter" class="px-3 py-1.5 rounded-xl bg-[#06163A] text-[#39FF14] font-digital text-xs font-black">0 MENSAJES</span>
+            </div>
+        </div>
 
-                    <!-- Formulario de Envío a Cabina -->
-                    <div class="lg:col-span-5 bg-[#04102B] border border-[#122C69] rounded-[16px] p-5 space-y-4">
+        <div class="royal-module p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-5 bg-[#04102B] border border-[#122C69] rounded-2xl p-5 space-y-3">
+                <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <i data-lucide="mic" class="w-5 h-5 text-[#39FF14]"></i>
+                    <span>Envía tu Saludo o Petición</span>
+                </h3>
+                <form id="request-form" onsubmit="submitLiveRequest(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-blue-300 mb-1">Nombre o Apodo</label>
+                        <input id="req-name" type="text" required maxlength="30" placeholder="Ej. Carlos"
+                            class="h-11 w-full px-3 rounded-xl bg-[#06163A] border border-[#1C449C] text-white text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <h3 class="text-lg font-black text-white flex items-center gap-2">
-                                <i data-lucide="mic" class="w-5 h-5 text-[#39FF14]"></i>
-                                <span>Envía tu Saludo o Petición</span>
-                            </h3>
-                            <p class="text-xs text-blue-200 mt-1">Tu mensaje aparecerá al instante en el muro en vivo.</p>
+                            <label class="block text-[11px] font-bold uppercase text-blue-300 mb-1">País</label>
+                            <select id="req-country" class="h-11 w-full px-3 rounded-xl bg-[#06163A] border border-[#1C449C] text-white text-sm">
+                                <option value="🇲🇽 México">🇲🇽 México</option>
+                                <option value="🇺🇸 Estados Unidos">🇺🇸 Estados Unidos</option>
+                                <option value="🇨🇴 Colombia">🇨🇴 Colombia</option>
+                                <option value="🇪🇸 España">🇪🇸 España</option>
+                                <option value="🇦🇷 Argentina">🇦🇷 Argentina</option>
+                            </select>
                         </div>
-
-                        <form id="request-form" onsubmit="submitLiveRequest(event)" class="space-y-3">
-                            <div>
-                                <label for="req-name" class="block text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Nombre o Apodo</label>
-                                <input id="req-name" type="text" required maxlength="30" placeholder="Ej. Carlos Mendoza"
-                                    class="h-[44px] w-full px-3.5 rounded-[12px] bg-[#06163A] border border-[#1C449C] text-white text-sm placeholder-blue-300/40 focus:outline-none focus:border-[#39FF14]">
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label for="req-country" class="block text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">País</label>
-                                    <select id="req-country"
-                                        class="h-[44px] w-full px-3 rounded-[12px] bg-[#06163A] border border-[#1C449C] text-white text-sm focus:outline-none focus:border-[#39FF14]">
-                                        <option value="🇲🇽 México">🇲🇽 México</option>
-                                        <option value="🇺🇸 Estados Unidos">🇺🇸 Estados Unidos</option>
-                                        <option value="🇨🇴 Colombia">🇨🇴 Colombia</option>
-                                        <option value="🇪🇸 España">🇪🇸 España</option>
-                                        <option value="🇦🇷 Argentina">🇦🇷 Argentina</option>
-                                        <option value="🇨🇱 Chile">🇨🇱 Chile</option>
-                                        <option value="🇵🇪 Perú">🇵🇪 Perú</option>
-                                    </select>
-                                </div>
-
-                                <div>
-                                    <label for="req-category" class="block text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Tipo</label>
-                                    <select id="req-category"
-                                        class="h-[44px] w-full px-3 rounded-[12px] bg-[#06163A] border border-[#1C449C] text-white text-sm focus:outline-none focus:border-[#39FF14]">
-                                        <option value="Saludo"> Saludo</option>
-                                        <option value="Petición"> Petición Musical</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="req-message" class="block text-[11px] font-bold uppercase tracking-wider text-blue-300 mb-1">Mensaje en Vivo</label>
-                                <textarea id="req-message" rows="3" required maxlength="140" placeholder="Escribe tu saludo o canción solicitada..."
-                                    class="w-full p-3.5 rounded-[12px] bg-[#06163A] border border-[#1C449C] text-white text-sm placeholder-blue-300/40 focus:outline-none focus:border-[#39FF14] resize-none"></textarea>
-                            </div>
-
-                            <button type="submit" class="btn-nova-sub w-full h-[46px] font-black">
-                                <i data-lucide="send"></i>
-                                <span>PUBLICAR EN CABINA</span>
-                            </button>
-                        </form>
-                    </div>
-
-                    <!-- Muro Interactivo con Filtros y Reacciones -->
-                    <div class="lg:col-span-7 flex flex-col gap-3.5">
-                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#122C69]">
-                            <span class="text-sm font-black text-white">Muro de Oyentes Conectados</span>
-                            <div class="flex items-center gap-2">
-                                <button onclick="filterBoothMessages('ALL', this)" class="booth-filter-btn btn-nova-sub active !h-[36px] !px-3 !text-xs">Todos</button>
-                                <button onclick="filterBoothMessages('Saludo', this)" class="booth-filter-btn btn-nova-sub !h-[36px] !px-3 !text-xs">Saludos</button>
-                                <button onclick="filterBoothMessages('Petición', this)" class="booth-filter-btn btn-nova-sub !h-[36px] !px-3 !text-xs">Peticiones</button>
-                            </div>
-                        </div>
-
-                        <div id="live-messages-feed" class="max-h-[430px] overflow-y-auto space-y-3 pr-1">
-                            <!-- Mensajes renderizados por JS -->
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase text-blue-300 mb-1">Tipo</label>
+                            <select id="req-category" class="h-11 w-full px-3 rounded-xl bg-[#06163A] border border-[#1C449C] text-white text-sm">
+                                <option value="Saludo">Saludo</option>
+                                <option value="Petición">Petición</option>
+                            </select>
                         </div>
                     </div>
-
-                </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase text-blue-300 mb-1">Mensaje en Vivo</label>
+                        <textarea id="req-message" rows="3" required maxlength="140" placeholder="Escribe tu saludo o canción..."
+                            class="w-full p-3 rounded-xl bg-[#06163A] border border-[#1C449C] text-white text-sm resize-none"></textarea>
+                    </div>
+                    <button id="btn-submit-booth" type="submit" class="btn-nova-sub w-full h-11 font-black">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>PUBLICAR EN CABINA</span>
+                    </button>
+                    <p id="booth-feedback" class="text-xs text-[#39FF14] min-h-[16px]"></p>
+                </form>
             </div>
-        </section>
 
+            <div class="lg:col-span-7 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#122C69]">
+                    <span class="text-sm font-black text-white">Muro en Tiempo Real</span>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="filterBoothMessages('ALL', this)" class="booth-filter-btn btn-nova-sub active h-9 text-xs">Todos</button>
+                        <button type="button" onclick="filterBoothMessages('Saludo', this)" class="booth-filter-btn btn-nova-sub h-9 text-xs">Saludos</button>
+                        <button type="button" onclick="filterBoothMessages('Petición', this)" class="booth-filter-btn btn-nova-sub h-9 text-xs">Peticiones</button>
+                    </div>
+                </div>
+                <div id="live-messages-feed" class="max-h-[420px] overflow-y-auto space-y-3 pr-1"></div>
+            </div>
+        </div>
     </main>
 
+    <iframe name="sheets_hidden_frame" id="sheets_hidden_frame" style="display:none;"></iframe>
+
+    <script>
+        const BOOTH_API_URL = 'https://script.google.com/macros/s/AKfycbxx92NhSmn4dO64xHECzpInwV3Vf9C2dnwJ2dTvgaJJU8c0lve0kzvU31hQ5JDpL8ViXg/exec';
+        let boothMessages = [];
+        let currentBoothFilter = 'ALL';
+        let lastBoothHash = '';
+        const likedIds = JSON.parse(localStorage.getItem('radio_unit_liked_msgs') || '[]');
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function setFeedback(text, isError = false) {
+            const el = document.getElementById('booth-feedback');
+            if (!el) return;
+            el.textContent = text;
+            el.className = isError ? 'text-xs text-red-400 min-h-[16px]' : 'text-xs text-[#39FF14] min-h-[16px]';
+        }
+
+        function applyMessagesData(data, force = false) {
+            const statusEl = document.getElementById('sync-status');
+            if (data && data.ok && Array.isArray(data.messages)) {
+                const hash = JSON.stringify(data.messages);
+                if (force || hash !== lastBoothHash) {
+                    lastBoothHash = hash;
+                    boothMessages = data.messages;
+                    renderBoothMessages();
+                }
+                if (statusEl) statusEl.textContent = 'EN VIVO (3s)';
+                return true;
+            }
+            if (statusEl) statusEl.textContent = 'ERROR SCRIPT';
+            return false;
+        }
+
+        function fetchViaJSONP(force = false) {
+            return new Promise((resolve) => {
+                const cbName = 'boothCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+                const script = document.createElement('script');
+                const timer = setTimeout(() => {
+                    cleanup();
+                    resolve(false);
+                }, 6000);
+
+                function cleanup() {
+                    clearTimeout(timer);
+                    delete window[cbName];
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                }
+
+                window[cbName] = (data) => {
+                    cleanup();
+                    resolve(applyMessagesData(data, force));
+                };
+
+                script.src = `${BOOTH_API_URL}?callback=${cbName}&t=${Date.now()}`;
+                script.onerror = () => {
+                    cleanup();
+                    resolve(false);
+                };
+                document.body.appendChild(script);
+            });
+        }
+
+        async function fetchBoothMessages(force = false) {
+            const statusEl = document.getElementById('sync-status');
+            try {
+                const res = await fetch(`${BOOTH_API_URL}?t=${Date.now()}`, { method: 'GET', redirect: 'follow' });
+                const data = await res.json();
+                if (applyMessagesData(data, force)) return;
+            } catch (err) {
+                // Respaldo con JSONP si fetch es bloqueado en el navegador
+            }
+
+            const okJsonp = await fetchViaJSONP(force);
+            if (!okJsonp && statusEl) {
+                statusEl.textContent = 'SIN CONEXIÓN';
+            }
+        }
+
+        function sendViaFormFallback(payloadObj) {
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = BOOTH_API_URL;
+            form.target = 'sheets_hidden_frame';
+            form.style.display = 'none';
+
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'payload';
+            input.value = JSON.stringify(payloadObj);
+            form.appendChild(input);
+
+            document.body.appendChild(form);
+            form.submit();
+            setTimeout(() => form.remove(), 1000);
+        }
+
+        async function submitLiveRequest(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-submit-booth');
+            const nombre = document.getElementById('req-name').value.trim();
+            const pais = document.getElementById('req-country').value;
+            const categoria = document.getElementById('req-category').value;
+            const mensaje = document.getElementById('req-message').value.trim();
+            if (!nombre || !mensaje) return;
+
+            btn.disabled = true;
+            setFeedback('Enviando a Google Sheets...');
+            const payload = { action: 'create', nombre, pais, categoria, mensaje };
+
+            try {
+                const res = await fetch(BOOTH_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload),
+                    redirect: 'follow'
+                });
+                const result = await res.json();
+                if (result.ok) {
+                    document.getElementById('req-message').value = '';
+                    setFeedback('¡Publicado y guardado en la hoja!');
+                    await fetchBoothMessages(true);
+                    return;
+                }
+                setFeedback('Error del script: ' + (result.error || 'revisa permisos'), true);
+            } catch (err) {
+                sendViaFormFallback(payload);
+                document.getElementById('req-message').value = '';
+                setFeedback('Enviado a cabina. Actualizando muro...');
+                setTimeout(() => fetchBoothMessages(true), 1800);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function likeBoothMessage(id) {
+            if (likedIds.includes(id)) return;
+            likedIds.push(id);
+            localStorage.setItem('radio_unit_liked_msgs', JSON.stringify(likedIds));
+            const item = boothMessages.find(m => m.id === id);
+            if (item) {
+                item.likes = (Number(item.likes) || 0) + 1;
+                renderBoothMessages();
+            }
+            try {
+                await fetch(BOOTH_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: 'like', id }),
+                    redirect: 'follow'
+                });
+            } catch (err) {
+                sendViaFormFallback({ action: 'like', id });
+            }
+        }
+
+        async function replyAsBoothHost(id) {
+            const pin = prompt('PIN de Cabina:');
+            if (!pin) return;
+            const respuesta = prompt('Respuesta oficial de Radio Unit:');
+            if (!respuesta || !respuesta.trim()) return;
+            const payload = { action: 'reply', id, pin: pin.trim(), respuesta: respuesta.trim() };
+
+            try {
+                const res = await fetch(BOOTH_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload),
+                    redirect: 'follow'
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    setFeedback('Respuesta guardada en la hoja.');
+                    await fetchBoothMessages(true);
+                } else {
+                    alert(data.error || 'No se pudo responder');
+                }
+            } catch (err) {
+                sendViaFormFallback(payload);
+                setFeedback('Respuesta enviada a cabina.');
+                setTimeout(() => fetchBoothMessages(true), 1800);
+            }
+        }
+
+        function filterBoothMessages(cat, btn) {
+            currentBoothFilter = cat;
+            document.querySelectorAll('.booth-filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderBoothMessages();
+        }
+
+        function renderBoothMessages() {
+            const feed = document.getElementById('live-messages-feed');
+            const counter = document.getElementById('messages-counter');
+            if (!feed) return;
+
+            const list = currentBoothFilter === 'ALL'
+                ? boothMessages
+                : boothMessages.filter(m => m.categoria.toLowerCase() === currentBoothFilter.toLowerCase());
+
+            if (counter) counter.textContent = `${boothMessages.length} MENSAJES`;
+
+            if (!list.length) {
+                feed.innerHTML = `<div class="bg-[#06163A] border border-[#122C69] rounded-xl p-5 text-center text-sm text-blue-200">No hay mensajes aún. Escribe el primero.</div>`;
+                return;
+            }
+
+            feed.innerHTML = list.map(m => {
+                const isSong = m.categoria.toLowerCase().includes('petic');
+                const liked = likedIds.includes(m.id);
+                return `
+                <div class="bg-[#06163A] border border-[#122C69] rounded-xl p-4 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="font-black text-sm text-white">${escapeHTML(m.nombre)}</span>
+                            <span class="text-xs text-blue-200">${escapeHTML(m.pais)}</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black ${isSong ? 'bg-[#39FF14] text-black' : 'bg-[#0B245E] text-[#39FF14]'}">
+                                ${isSong ? '🎵 Petición' : '👋 Saludo'}
+                            </span>
+                            <span class="font-digital text-xs text-blue-300">${escapeHTML(m.fecha)}</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-blue-100">${escapeHTML(m.mensaje)}</p>
+                    ${m.respuesta_cabina ? `
+                        <div class="pl-3 border-l-2 border-[#39FF14] bg-[#04102B] p-2 rounded-r-lg">
+                            <div class="text-[10px] font-black text-[#39FF14]">🎙️ CABINA RADIO UNIT</div>
+                            <p class="text-xs text-white mt-0.5">${escapeHTML(m.respuesta_cabina)}</p>
+                        </div>` : ''}
+                    <div class="flex items-center justify-between pt-1 text-xs">
+                        <button type="button" onclick="likeBoothMessage('${m.id}')" class="px-2.5 py-1 rounded-lg border ${liked ? 'bg-[#39FF14] text-black border-black font-black' : 'bg-[#04102B] text-blue-200 border-[#1C449C]'}">
+                            ❤️ <span class="font-digital">${Number(m.likes) || 0}</span>
+                        </button>
+                        <button type="button" onclick="replyAsBoothHost('${m.id}')" class="text-blue-300 hover:text-[#39FF14] font-bold">
+                            Responder (Cabina)
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+            const updateClock = () => {
+                const el = document.getElementById('digital-clock');
+                if (el) el.textContent = new Date().toLocaleTimeString('es-MX', { hour12: false });
+            };
+            updateClock();
+            setInterval(updateClock, 1000);
+            fetchBoothMessages(true);
+            setInterval(() => {
+                if (!document.hidden) fetchBoothMessages(false);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
     <!-- ===================================================================== -->
     <!-- MINI-PLAYER DOCK PERSISTENTE INFERIOR (VISIBLE EN PÁGINAS 2 A 5)      -->
     <!-- ===================================================================== -->
@@ -1654,174 +1952,7 @@
         // =====================================================================
         // 9. PROGRAMACIÓN OFICIAL + DETECCIÓN AUTOMÁTICA DE PROGRAMA AL AIRE
         // =====================================================================
-        const dailyPrograms = [
-            { id: 1, start: 0,  end: 6,  time: "00:00 - 06:00", title: "Nova Midnight Lounge", host: "DJ Signal AI", genre: "Chill & Deep House", reminder: false },
-            { id: 2, start: 6,  end: 10, time: "06:00 - 10:00", title: "Despierta con Energía", host: "Sofía Valdés", genre: "Pop & Morning Hits", reminder: false },
-            { id: 3, start: 10, end: 14, time: "10:00 - 14:00", title: "Frecuencia Top Global", host: "Mateo Ríos", genre: "Top 40 Internacional", reminder: false },
-            { id: 4, start: 14, end: 18, time: "14:00 - 18:00", title: "Conexión Radio 24/7", host: "Radio Unit", genre: "Musica Predicas Conferencias y mas...", reminder: false },
-            { id: 5, start: 18, end: 21, time: "18:00 - 21:00", title: "Drive Time Mix", host: "DJ Nova", genre: "Dance & Remixes", reminder: false },
-            { id: 6, start: 21, end: 24, time: "21:00 - 00:00", title: "Noches de Estudio", host: "Andrés Soler", genre: "Electrónica & Synth", reminder: false }
-        ];
-
-        function toggleProgramReminder(id) {
-            const prog = dailyPrograms.find(p => p.id === id);
-            if (!prog) return;
-            prog.reminder = !prog.reminder;
-            renderSchedule();
-            if (prog.reminder) {
-                showToast(`Recordatorio activado para "${prog.title}" (${prog.time})`, "neon");
-            } else {
-                showToast(`Recordatorio cancelado para "${prog.title}"`, "dark");
-            }
-        }
-
-        function renderSchedule() {
-            const currentHour = new Date().getHours();
-            const container = document.getElementById('schedule-list');
-
-            container.innerHTML = dailyPrograms.map(prog => {
-                const isLive = currentHour >= prog.start && currentHour < prog.end;
-                if (isLive) {
-                    const showTitleEl = document.getElementById('current-show-title');
-                    const showHostEl = document.getElementById('current-show-host');
-                    if (showTitleEl) showTitleEl.textContent = prog.title;
-                    if (showHostEl) showHostEl.textContent = `Conducción: ${prog.host} • ${prog.genre}`;
-                }
-
-                return `
-                    <div class="p-4 rounded-[16px] border-2 flex flex-col justify-between gap-3 transition-all ${
-                        isLive
-                        ? 'bg-[#39FF14] text-black border-[#39FF14] shadow-lg'
-                        : 'bg-[#04102B] text-white border-[#122C69]'
-                    }">
-                        <div class="flex items-start justify-between gap-3">
-                            <span class="font-digital text-xs font-extrabold px-2.5 py-1.5 rounded-[10px] shrink-0 tabular-nums ${
-                                isLive ? 'bg-black text-[#39FF14]' : 'bg-[#0B245E] text-[#39FF14]'
-                            }">${prog.time}</span>
-
-                            ${isLive
-                                ? '<span class="px-2.5 py-1 rounded-md bg-black text-[#39FF14] text-[10px] font-black uppercase tracking-wider whitespace-nowrap">EN VIVO</span>'
-                                : `<button onclick="toggleProgramReminder(${prog.id})" class="btn-nova-sub !h-[34px] !px-3 !text-xs ${prog.reminder ? 'active' : ''}">
-                                        <i data-lucide="${prog.reminder ? 'bell-ring' : 'bell'}"></i>
-                                        <span>${prog.reminder ? 'Recordado' : 'Recordar'}</span>
-                                   </button>`
-                            }
-                        </div>
-
-                        <div>
-                            <h3 class="font-black text-base sm:text-lg leading-tight">${prog.title}</h3>
-                            <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5 text-xs font-semibold ${isLive ? 'text-black/80' : 'text-blue-300'}">
-                                <span>Conducción: ${prog.host}</span>
-                                <span class="px-2 py-0.5 rounded ${isLive ? 'bg-black/15 text-black' : 'bg-[#081C4A] text-[#39FF14]'}">${prog.genre}</span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-            lucide.createIcons();
-        }
-
-        // =====================================================================
-        // 10. CABINA INTERACTIVA EN VIVO (SALUDOS, PETICIONES Y REACCIONES)
-        // =====================================================================
-        let boothFilter = 'ALL';
-        const liveMessages = [
-            { id: 101, name: "Alejandro Torres", country: "🇲🇽 México", category: "Saludo", text: "¡Excelente calidad de sonido desde Guadalajara! Saludos a toda la cabina.", time: "Hace 1 min", likes: 14, fires: 8, liked: false, fired: false },
-            { id: 102, name: "Lucía Fernández", country: "🇪🇸 España", category: "Petición", text: "Escuchando RADIO UNIT desde Madrid, ¿pueden poner un remix electrónico?", time: "Hace 3 min", likes: 11, fires: 6, liked: false, fired: false },
-            { id: 103, name: "Sebastián Gómez", country: "🇨🇴 Colombia", category: "Saludo", text: "¡Un saludo enorme para Medellín! Súbanle al volumen.", time: "Hace 5 min", likes: 18, fires: 10, liked: false, fired: false },
-            { id: 104, name: "Camila Rojas", country: "🇦🇷 Argentina", category: "Petición", text: "¡Increíble programación sin cortes desde Buenos Aires! Pido el Top #1.", time: "Hace 8 min", likes: 9, fires: 5, liked: false, fired: false }
-        ];
-
-        function filterBoothMessages(filterType, btnEl) {
-            boothFilter = filterType;
-            document.querySelectorAll('.booth-filter-btn').forEach(b => b.classList.remove('active'));
-            if (btnEl) btnEl.classList.add('active');
-            renderLiveMessages();
-        }
-
-        function toggleMessageReaction(id, type) {
-            const msg = liveMessages.find(m => m.id === id);
-            if (!msg) return;
-            if (type === 'like') {
-                msg.liked = !msg.liked;
-                msg.likes += msg.liked ? 1 : -1;
-            } else if (type === 'fire') {
-                msg.fired = !msg.fired;
-                msg.fires += msg.fired ? 1 : -1;
-            }
-            renderLiveMessages();
-        }
-
-        function renderLiveMessages() {
-            const feed = document.getElementById('live-messages-feed');
-            const filtered = boothFilter === 'ALL'
-                ? liveMessages
-                : liveMessages.filter(m => m.category === boothFilter);
-
-            document.getElementById('messages-counter').textContent = `${liveMessages.length} MENSAJES EN VIVO`;
-
-            feed.innerHTML = filtered.map((m, i) => `
-                <div class="p-4 rounded-[14px] bg-[#04102B] border ${i === 0 ? 'border-[#39FF14]' : 'border-[#122C69]'} space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div class="flex items-center gap-2 min-w-0">
-                            <span class="font-extrabold text-[#39FF14] truncate">${m.name}</span>
-                            <span class="text-white font-semibold">${m.country}</span>
-                            <span class="px-2 py-0.5 rounded bg-[#0B245E] text-[#39FF14] text-[10px] font-bold">${m.category}</span>
-                        </div>
-                        <span class="font-digital text-[10px] text-blue-300 shrink-0">${m.time}</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-white/95 leading-snug break-words">${m.text}</p>
-                    <div class="pt-1 flex items-center justify-end gap-2">
-                        <button onclick="toggleMessageReaction(${m.id}, 'like')" class="btn-nova-sub !h-[32px] !px-3 !text-xs ${m.liked ? 'active' : ''}">
-                            <i data-lucide="heart"></i>
-                            <span class="tabular-nums">${m.likes}</span>
-                        </button>
-                        <button onclick="toggleMessageReaction(${m.id}, 'fire')" class="btn-nova-sub !h-[32px] !px-3 !text-xs ${m.fired ? 'active' : ''}">
-                            <i data-lucide="flame"></i>
-                            <span class="tabular-nums">${m.fires}</span>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-            lucide.createIcons();
-        }
-
-        function submitLiveRequest(event) {
-            event.preventDefault();
-            const nameInput = document.getElementById('req-name');
-            const countryInput = document.getElementById('req-country');
-            const categoryInput = document.getElementById('req-category');
-            const msgInput = document.getElementById('req-message');
-
-            const name = nameInput.value.trim();
-            const country = countryInput.value;
-            const category = categoryInput.value;
-            const text = msgInput.value.trim();
-            if (!name || !text) return;
-
-            liveMessages.unshift({
-                id: Date.now(),
-                name: escapeHTML(name),
-                country: country,
-                category: category,
-                text: escapeHTML(text),
-                time: "AHORA",
-                likes: 1,
-                fires: 1,
-                liked: true,
-                fired: false
-            });
-
-            renderLiveMessages();
-            msgInput.value = "";
-            showToast("¡Tu mensaje fue publicado en la cabina en vivo!", "neon");
-        }
-
-        function escapeHTML(str) {
-            return str.replace(/[&<>"']/g, tag => ({
-                '&': '&', '<': '<', '>': '>', '"': '"', "'": ''
-            }[tag]));
-        }
+     
 
         // =====================================================================
         // INICIALIZACIÓN AL CARGAR LA VENTANA
